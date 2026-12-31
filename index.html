@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>С Новым годом, Лерочка ✨</title>
+  <title>С Новым годом, Лерочка</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,17 +58,17 @@
     }
 
     .loader-orb {
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       background: radial-gradient(circle, #cbe8ff 0%, #5ca8ff 45%, rgba(92,168,255,0) 72%);
-      box-shadow: 0 0 36px rgba(126, 200, 255, 0.55);
+      box-shadow: 0 0 36px rgba(126, 200, 255, 0.5);
       margin-bottom: 22px;
       animation: orbPulse 1.6s ease-in-out infinite alternate;
     }
 
     @keyframes orbPulse {
-      from { transform: scale(0.88); opacity: 0.75; }
+      from { transform: scale(0.88); opacity: 0.72; }
       to { transform: scale(1.12); opacity: 1; }
     }
 
@@ -76,24 +76,17 @@
       font-family: 'Playfair Display', serif;
       font-size: 24px;
       color: #fff;
-      margin: 0 0 8px;
+      margin: 0 0 20px;
       letter-spacing: 0.4px;
     }
 
-    .loader-sub {
-      font-size: 13.5px;
-      color: #b8d7f8;
-      margin: 0 0 22px;
-      opacity: 0.9;
-    }
-
     .progress-track {
-      width: min(76vw, 260px);
-      height: 5px;
+      width: min(72vw, 240px);
+      height: 4px;
       background: rgba(255, 255, 255, 0.14);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 10px;
+      margin-bottom: 24px;
     }
 
     #progress-bar {
@@ -101,27 +94,20 @@
       height: 100%;
       background: linear-gradient(90deg, #7ec8ff, #f5d78e);
       border-radius: 999px;
-      transition: width 0.28s ease-out;
-    }
-
-    #progress-text {
-      font-size: 12px;
-      color: rgba(203, 232, 255, 0.8);
-      letter-spacing: 0.8px;
-      margin-bottom: 22px;
+      transition: width 0.25s ease-out;
     }
 
     #start-magic-btn {
       background: linear-gradient(135deg, #f5d78e 0%, #e5b961 100%);
       color: #091836;
       border: none;
-      padding: 15px 30px;
+      padding: 14px 34px;
       border-radius: 999px;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(245, 215, 142, 0.35);
+      box-shadow: 0 12px 28px rgba(245, 215, 142, 0.32);
       opacity: 0;
       transform: translateY(10px) scale(0.95);
       pointer-events: none;
@@ -134,9 +120,7 @@
       pointer-events: auto;
     }
 
-    #start-magic-btn:active {
-      transform: scale(0.95);
-    }
+    #start-magic-btn:active { transform: scale(0.95); }
 
     /* ==================== ФОН И СНЕГ ==================== */
     #snow-canvas, #fx-canvas {
@@ -149,6 +133,19 @@
     #snow-canvas { z-index: 2; }
     #fx-canvas { z-index: 35; }
 
+    /* Снежная метель-переход (заметает экран) */
+    #blizzard-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 22;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(235,245,255,0.92) 0%, rgba(186,218,248,0.75) 45%, rgba(120,165,215,0.6) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
     .aurora {
       position: fixed;
       top: -12%;
@@ -156,8 +153,8 @@
       width: 140%;
       height: 55%;
       background:
-        radial-gradient(ellipse at 35% 40%, rgba(92, 168, 255, 0.24) 0%, transparent 60%),
-        radial-gradient(ellipse at 70% 35%, rgba(160, 210, 255, 0.16) 0%, transparent 55%);
+        radial-gradient(ellipse at 35% 40%, rgba(92, 168, 255, 0.22) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 35%, rgba(160, 210, 255, 0.14) 0%, transparent 55%);
       filter: blur(32px);
       pointer-events: none;
       z-index: 1;
@@ -190,39 +187,39 @@
       height: 17vh;
       background: radial-gradient(ellipse at 50% 0%, #eaf4ff 0%, #b9d6f4 48%, #779fc9 100%);
       border-radius: 50% 50% 0 0 / 42% 42% 0 0;
-      box-shadow: 0 -14px 52px rgba(126, 200, 255, 0.3);
+      box-shadow: 0 -14px 52px rgba(126, 200, 255, 0.28);
       z-index: 3;
     }
 
-    /* Подсказка сверху */
-    #hint-pill {
+    /* Нативная иконка покачивания телефона (без лишнего текста) */
+    #shake-gesture {
       position: fixed;
-      top: max(18px, env(safe-area-inset-top));
+      top: max(22px, env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(8, 20, 48, 0.86);
-      border: 1px solid rgba(154, 212, 255, 0.45);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 10px 18px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: #eef7ff;
+      background: rgba(8, 20, 48, 0.72);
+      border: 1px solid rgba(154, 212, 255, 0.4);
+      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
       z-index: 40;
       opacity: 0;
       pointer-events: none;
-      white-space: nowrap;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
     }
 
-    .phone-wiggle {
-      display: inline-block;
-      animation: wiggle 0.85s ease-in-out infinite;
+    .phone-svg {
+      width: 22px;
+      height: 22px;
+      stroke: #eaf5ff;
+      fill: none;
+      stroke-width: 1.8;
+      animation: wiggle 0.9s ease-in-out infinite;
     }
+
     @keyframes wiggle {
       0%, 100% { transform: rotate(0deg); }
       25% { transform: rotate(-18deg); }
@@ -236,27 +233,12 @@
       left: 50%;
       width: min(46vw, 195px);
       height: auto;
-      transform: translate(-50%, -120%);
-      transform-origin: 50% 0%;
+      transform: translate(-50%, -125%);
+      transform-origin: 50% 10%;
       z-index: 15;
       pointer-events: none;
       will-change: transform, opacity;
       filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.5));
-    }
-
-    #snap-wave {
-      position: fixed;
-      top: 28%;
-      left: 50%;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 3px solid var(--accent-soft);
-      box-shadow: 0 0 28px var(--accent);
-      transform: translate(-50%, -50%) scale(0);
-      opacity: 0;
-      z-index: 16;
-      pointer-events: none;
     }
 
     #tree-container {
@@ -266,7 +248,7 @@
       width: min(86vw, 355px);
       aspect-ratio: 3 / 4;
       transform: translateX(-50%);
-      transform-origin: 50% 92%;
+      transform-origin: 50% 94%;
       z-index: 6;
       cursor: pointer;
       will-change: transform;
@@ -290,21 +272,21 @@
     #tree-lit {
       z-index: 2;
       opacity: 0;
-      filter: drop-shadow(0 0 28px rgba(126, 200, 255, 0.55));
+      filter: drop-shadow(0 0 28px rgba(126, 200, 255, 0.52));
     }
 
     .tree-glow-pulse {
       position: absolute;
       inset: 8% 10%;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(126, 200, 255, 0.35) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(126, 200, 255, 0.34) 0%, transparent 70%);
       opacity: 0;
       pointer-events: none;
       z-index: 0;
       will-change: opacity, transform;
     }
 
-    /* ==================== ЖАБКА (ПЛАВНЫЙ МОРФИНГ) ==================== */
+    /* ==================== ЖАБКА ==================== */
     #frog-wrap {
       position: absolute;
       bottom: 2.2vh;
@@ -328,14 +310,14 @@
       opacity: 0;
       pointer-events: none;
       transform: scale(0.96);
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity;
     }
 
     #frog-envelope-glow {
       position: absolute;
       inset: 6%;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(245, 215, 142, 0.42) 0%, rgba(126, 200, 255, 0.2) 50%, transparent 74%);
+      background: radial-gradient(circle, rgba(245, 215, 142, 0.44) 0%, rgba(126, 200, 255, 0.22) 50%, transparent 74%);
       opacity: 0;
       pointer-events: none;
       will-change: opacity, transform;
@@ -353,7 +335,7 @@
       z-index: 45;
       pointer-events: none;
       will-change: transform, opacity;
-      filter: drop-shadow(0 10px 18px rgba(126, 200, 255, 0.6));
+      filter: drop-shadow(0 10px 18px rgba(126, 200, 255, 0.58));
     }
 
     /* ==================== ПЕРВОЕ ПИСЬМО ==================== */
@@ -394,9 +376,7 @@
       text-align: center;
     }
 
-    .letter-card p {
-      margin: 0 0 14px;
-    }
+    .letter-card p { margin: 0 0 14px; }
 
     .letter-footer {
       margin-top: 22px;
@@ -426,24 +406,18 @@
     }
 
     .second-frog-box img {
-      width: 128px;
+      width: 132px;
       height: auto;
       filter: drop-shadow(0 8px 16px rgba(13, 43, 97, 0.22));
-      transition: transform 0.2s ease;
+      animation: gentleFloat 2.2s ease-in-out infinite;
     }
 
-    .second-frog-box:active img {
-      transform: scale(0.93);
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.03); }
     }
 
-    .mini-hint {
-      font-size: 12.5px;
-      color: #4b6289;
-      margin-top: 6px;
-      font-weight: 600;
-    }
-
-    /* ==================== ВТОРОЕ ПИСЬМО (ПЛАВНОЕ 3D-РАСКРЫТИЕ) ==================== */
+    /* ==================== ВТОРОЕ ПИСЬМО ==================== */
     #unfold-wrap {
       position: fixed;
       inset: 0;
@@ -480,9 +454,7 @@
       margin: 0 0 16px;
     }
 
-    #unfold-paper p {
-      margin: 0 0 14px;
-    }
+    #unfold-paper p { margin: 0 0 14px; }
 
     .btn-row {
       margin-top: 24px;
@@ -623,7 +595,7 @@
       opacity: 0.78;
     }
 
-    /* ==================== СЕРТИФИКАТ ==================== */
+    /* ==================== СЕРТИФИКАТ (ЖАБКА ДЕРЖИТ НАД СОБОЙ) ==================== */
     #cert-overlay {
       position: fixed;
       inset: 0;
@@ -633,27 +605,72 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       overflow-y: auto;
+    }
+
+    .cert-holder-stage {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     #certificate-card {
       width: 100%;
-      max-width: 390px;
       background: linear-gradient(155deg, #0b1e46 0%, #122e66 50%, #081634 100%);
       border: 2.5px solid var(--gold);
       border-radius: 22px;
-      padding: 24px 18px;
+      padding: 22px 18px;
       color: #f9f6ef;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      position: relative;
+      z-index: 2;
       will-change: transform, opacity;
+    }
+
+    .frog-holding-cert {
+      position: relative;
+      margin-top: -18px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .frog-paws {
+      width: 180px;
+      height: 22px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: -14px;
+      position: relative;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .paw {
+      width: 26px;
+      height: 18px;
+      background: #8e9e5c;
+      border-radius: 50% 50% 40% 40%;
+      border: 2px solid #5e6d36;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .frog-holding-cert img {
+      width: 112px;
+      height: auto;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
     }
 
     .cert-inner-border {
       border: 1px dashed rgba(245, 215, 142, 0.55);
       border-radius: 15px;
-      padding: 20px 14px;
+      padding: 18px 14px;
     }
 
     .cert-badge {
@@ -666,7 +683,7 @@
 
     .cert-title {
       font-family: 'Playfair Display', serif;
-      font-size: 25px;
+      font-size: 24px;
       margin: 0 0 10px;
       color: #fff;
     }
@@ -701,7 +718,7 @@
     }
 
     .date-change-box {
-      margin-top: 16px;
+      margin-top: 10px;
       text-align: center;
       width: 100%;
       max-width: 390px;
@@ -725,7 +742,7 @@
     }
 
     .share-link-btn {
-      margin-top: 16px;
+      margin-top: 12px;
       background: rgba(245, 215, 142, 0.14);
       border: 1px solid rgba(245, 215, 142, 0.65);
       color: var(--gold);
@@ -793,27 +810,31 @@
 </head>
 <body>
 
-  <!-- ПРЕЛОАДЕР С ЗАГРУЗКОЙ И РАЗРЕШЕНИЕМ НА ТРЯСКУ -->
+  <!-- ПРЕЛОАДЕР -->
   <div id="preloader">
     <div class="loader-orb"></div>
-    <h1 class="loader-title">Готовим сюрприз для Лерочки</h1>
-    <p class="loader-sub">Загружаем новогоднюю магию…</p>
+    <h1 class="loader-title">Для Лерочки</h1>
     <div class="progress-track">
       <div id="progress-bar"></div>
     </div>
-    <div id="progress-text">0%</div>
-    <button id="start-magic-btn" onclick="startExperience()">Начать магию ✨</button>
+    <button id="start-magic-btn" onclick="startExperience()">Открыть</button>
   </div>
 
   <div class="aurora"></div>
   <canvas id="snow-canvas"></canvas>
   <canvas id="fx-canvas"></canvas>
+  <div id="blizzard-veil"></div>
 
-  <div id="hint-pill"></div>
+  <!-- Нативная иконка тряски без лишнего текста -->
+  <div id="shake-gesture">
+    <svg class="phone-svg" viewBox="0 0 24 24">
+      <rect x="7" y="2" width="10" height="20" rx="2" ry="2"></rect>
+      <line x1="12" y1="18" x2="12.01" y2="18"></line>
+    </svg>
+  </div>
 
   <!-- Рука сверху -->
   <img id="hand-img" src="hand.png" alt="Рука" />
-  <div id="snap-wave"></div>
 
   <!-- Главная сцена -->
   <div class="stage">
@@ -824,14 +845,12 @@
 
     <div class="snow-ground"></div>
 
-    <!-- Две ёлки -->
     <div id="tree-container" onclick="handleTreeTap()">
       <div id="tree-glow" class="tree-glow-pulse"></div>
       <img id="tree-bare" class="tree-layer" src="tree-bare.png" alt="Ёлка" />
       <img id="tree-lit" class="tree-layer" src="tree.png" alt="Новогодняя ёлка" />
     </div>
 
-    <!-- Жабка (один контейнер, плавный морфинг между тремя PNG) -->
     <div id="frog-wrap" onclick="handleFrogTap()">
       <div id="frog-envelope-glow"></div>
       <img id="frog-main" class="frog-img" src="frog.png" alt="Жабка" />
@@ -846,10 +865,10 @@
     <polygon points="76,40 24,40 34,54" fill="#cfe6ff"/>
   </svg>
 
-  <!-- Первое письмо (Поздравление) -->
+  <!-- Первое письмо -->
   <div id="letter-overlay" class="overlay">
     <div class="letter-card" id="letter-card-box">
-      <h2>С Новым годом, Лерочка ✨</h2>
+      <h2>С Новым годом, Лерочка</h2>
       <p>Надеюсь, мой подарок хоть немного согреет тебя в морозные дни и пригреет твою душу. Хочу, чтобы сегодня ты не думала о насущном, проблемах и сложных ситуациях, а просто отдохнула, побыла рядом и хорошо провела время.</p>
       <p>Я хочу сказать тебе спасибо за этот год: за то, что была со мной и в радости, и в горе, за каждый поцелуй, обнимашку и тёплые слова. Я хочу прожить с тобой ещё не один такой год — ну, или немного лучше, чем этот) В наступающем году желаю просто быть собой и любить себя — так сильно, как люблю я, у тебя не получится, конечно, но всё же)</p>
       <p>Люблю тебя очень сильно, моя любимая 💋</p>
@@ -860,12 +879,11 @@
 
       <div class="second-frog-box" onclick="openSecondLetter()">
         <img src="frog-envelope.png" alt="Второе письмо" />
-        <div class="mini-hint">Нажми на второе письмо 💌</div>
       </div>
     </div>
   </div>
 
-  <!-- Второе письмо (плавное 3D-раскрытие) -->
+  <!-- Второе письмо -->
   <div id="unfold-wrap">
     <div id="unfold-paper">
       <h2>Маленький вопрос…</h2>
@@ -879,7 +897,7 @@
     </div>
   </div>
 
-  <!-- Сцена комкания и 3D-карточки -->
+  <!-- Комкание и 3D-карточка -->
   <div id="crumple-ball"></div>
   <div id="card-trick-overlay">
     <div class="trick-frog-box" id="trick-frog-box">
@@ -888,30 +906,38 @@
     </div>
 
     <div id="plate-3d" class="plate-3d" onclick="handlePlateTap()">
-      <div class="plate-face plate-front">✦ НАЖМИ ✦</div>
+      <div class="plate-face plate-front">✦</div>
       <div class="plate-face plate-back">
         <div class="tiny-text">
           СЕРТИФИКАТ НА СВИДАНИЕ С FIL. · ПАРК ГОРЬКОГО · 02.01.2027 · ОБНИМАШКИ, ГОРЯЧИЙ ЧАЙ И ХОРОШЕЕ НАСТРОЕНИЕ ВКЛЮЧЕНЫ
         </div>
       </div>
     </div>
-
-    <div id="plate-hint" style="color:#cbe8ff; font-size:13.5px; margin-top:18px;">Нажми на карточку</div>
   </div>
 
-  <!-- Полноэкранный сертификат -->
+  <!-- Сертификат (жабка держит над собой) -->
   <div id="cert-overlay">
-    <div id="certificate-card">
-      <div class="cert-inner-border">
-        <div class="cert-badge">Официальный документ · № 2027</div>
-        <h3 class="cert-title">Сертификат на свидание</h3>
-        <p class="cert-text">Выдан самой лучшей девушке — <strong>Лерочке</strong>.<br>Место встречи: <strong>Парк Горького</strong> (Одесса).</p>
-        <div class="cert-date-box">
-          <div style="font-size:10.5px; color:#b8e1ff; text-transform:uppercase; letter-spacing:1px;">Дата свидания</div>
-          <div id="cert-date-display" class="cert-date-val">02.01.2027</div>
+    <div class="cert-holder-stage" id="cert-holder-stage">
+      <div id="certificate-card">
+        <div class="cert-inner-border">
+          <div class="cert-badge">Официальный документ · № 2027</div>
+          <h3 class="cert-title">Сертификат на свидание</h3>
+          <p class="cert-text">Выдан самой лучшей девушке — <strong>Лерочке</strong>.<br>Место встречи: <strong>Парк Горького</strong> (Одесса).</p>
+          <div class="cert-date-box">
+            <div style="font-size:10.5px; color:#b8e1ff; text-transform:uppercase; letter-spacing:1px;">Дата свидания</div>
+            <div id="cert-date-display" class="cert-date-val">02.01.2027</div>
+          </div>
+          <p class="cert-text" style="font-size:12.5px; margin-bottom:2px;">Время выберем вместе, как нам будет удобно.</p>
+          <div class="cert-sign">От твоего Fil. ❤️</div>
         </div>
-        <p class="cert-text" style="font-size:12.5px; margin-bottom:2px;">Время выберем вместе, как нам будет удобно.</p>
-        <div class="cert-sign">От твоего Fil. ❤️</div>
+      </div>
+
+      <div class="frog-holding-cert">
+        <div class="frog-paws">
+          <div class="paw"></div>
+          <div class="paw"></div>
+        </div>
+        <img src="frog.png" alt="Жабка держит сертификат" />
       </div>
     </div>
 
@@ -924,7 +950,6 @@
     </div>
 
     <div id="date-picker-box" class="date-change-box" style="display:none;">
-      <p>Выбери удобную дату:</p>
       <div style="display:flex; justify-content:center; align-items:center;">
         <input type="date" id="custom-date-input" value="2027-01-02" />
         <button class="btn-primary" style="padding:10px 18px;" onclick="applyCustomDate()">Готово</button>
@@ -936,60 +961,198 @@
     </div>
   </div>
 
-  <!-- Финальная надпись салюта -->
+  <!-- Финал -->
   <div id="finale-text">
     <div class="firework-title">С НОВЫМ ГОДОМ ❤️‍🔥</div>
     <div id="marker-name" class="marker-name">Лерочка 🥳💖</div>
   </div>
 
-  <!-- Кнопка повтора (без чёрного ролета) -->
-  <button id="replay-btn" onclick="location.reload()">Открыть заново ↻</button>
+  <button id="replay-btn" onclick="location.reload()">↻</button>
 
   <script>
     gsap.registerPlugin(MotionPathPlugin);
 
-    // ---------- 1. ПРЕЗАГРУЗКА ВСЕХ КАРТИНОК ----------
-    const ASSETS = [
-      'hand.png',
-      'tree-bare.png',
-      'tree.png',
-      'frog.png',
-      'frog-envelope.png',
-      'frog-finale.png'
-    ];
-
-    let loadedCount = 0;
-    const progressBar = document.getElementById('progress-bar');
-    const progressText = document.getElementById('progress-text');
-    const startBtn = document.getElementById('start-magic-btn');
-
-    function preloadAssets() {
-      return Promise.all(
-        ASSETS.map(src => new Promise(resolve => {
-          const img = new Image();
-          img.onload = img.onerror = () => {
-            loadedCount++;
-            const pct = Math.round((loadedCount / ASSETS.length) * 100);
-            progressBar.style.width = pct + '%';
-            progressText.textContent = pct + '%';
-            resolve();
-          };
-          img.src = src;
-        }))
-      );
+    // ==================== 1. ЗВУКОВОЙ ДВИЖОК (Web Audio API) ====================
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
     }
 
-    preloadAssets().then(() => {
-      document.querySelector('.loader-sub').textContent = 'Всё готово! Нажми, чтобы начать';
-      startBtn.classList.add('ready');
-    });
+    function playThud() {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(115, t);
+      osc.frequency.exponentialRampToValueAtTime(42, t + 0.18);
+      g.gain.setValueAtTime(0.28, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.24);
+    }
 
-    // ---------- 2. СНЕГ И САЛЮТ ----------
+    function playSnap() {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime;
+      const bufferSize = audioCtx.sampleRate * 0.08;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.012));
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1850, t);
+      filter.Q.setValueAtTime(1.8, t);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.55, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+      noise.connect(filter).connect(g).connect(audioCtx.destination);
+      noise.start(t);
+    }
+
+    function playWindWhoosh(dur = 1.6) {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime;
+      const bufferSize = Math.floor(audioCtx.sampleRate * dur);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(280, t);
+      filter.frequency.exponentialRampToValueAtTime(1200, t + dur * 0.45);
+      filter.frequency.exponentialRampToValueAtTime(340, t + dur);
+      filter.Q.setValueAtTime(1.1, t);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.18, t + dur * 0.35);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      noise.connect(filter).connect(g).connect(audioCtx.destination);
+      noise.start(t);
+    }
+
+    function playChime() {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t + i * 0.09);
+        g.gain.setValueAtTime(0.001, t + i * 0.09);
+        g.gain.linearRampToValueAtTime(0.12, t + i * 0.09 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.09 + 0.85);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start(t + i * 0.09);
+        osc.stop(t + i * 0.09 + 0.9);
+      });
+    }
+
+    function playBoing() {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(190, t);
+      osc.frequency.exponentialRampToValueAtTime(420, t + 0.14);
+      osc.frequency.exponentialRampToValueAtTime(240, t + 0.28);
+      g.gain.setValueAtTime(0.2, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.35);
+    }
+
+    function playPaperRustle() {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime;
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.22);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.setValueAtTime(2400, t);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.11, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      noise.connect(filter).connect(g).connect(audioCtx.destination);
+      noise.start(t);
+    }
+
+    function playTsk() {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime;
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.06);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.01));
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.setValueAtTime(3800, t);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.32, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+      noise.connect(filter).connect(g).connect(audioCtx.destination);
+      noise.start(t);
+    }
+
+    function playFireworkBoom() {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(140, t);
+      osc.frequency.exponentialRampToValueAtTime(32, t + 0.35);
+      g.gain.setValueAtTime(0.22, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.4);
+    }
+
+    // ==================== 2. ПРЕЗАГРУЗКА ====================
+    const ASSETS = ['hand.png', 'tree-bare.png', 'tree.png', 'frog.png', 'frog-envelope.png', 'frog-finale.png'];
+    let loadedCount = 0;
+    const progressBar = document.getElementById('progress-bar');
+    const startBtn = document.getElementById('start-magic-btn');
+
+    Promise.all(
+      ASSETS.map(src => new Promise(resolve => {
+        const img = new Image();
+        img.onload = img.onerror = () => {
+          loadedCount++;
+          progressBar.style.width = Math.round((loadedCount / ASSETS.length) * 100) + '%';
+          resolve();
+        };
+        img.src = src;
+      }))
+    ).then(() => startBtn.classList.add('ready'));
+
+    // ==================== 3. СНЕГ, МЕТЕЛЬ И САЛЮТ ====================
     const snowCanvas = document.getElementById('snow-canvas');
     const sCtx = snowCanvas.getContext('2d');
     const fxCanvas = document.getElementById('fx-canvas');
     const fCtx = fxCanvas.getContext('2d');
     let flakes = [], particles = [];
+    let blizzardFactor = 0; // 0 = спокойный снег, 1 = густая метель
 
     function resizeCanvases() {
       snowCanvas.width = fxCanvas.width = window.innerWidth;
@@ -997,33 +1160,36 @@
     }
 
     function initSnow() {
-      flakes = Array.from({ length: 85 }, () => ({
+      flakes = Array.from({ length: 130 }, () => ({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
-        r: Math.random() * 2.5 + 0.9,
+        r: Math.random() * 2.6 + 0.9,
         v: Math.random() * 1.1 + 0.35,
-        drift: Math.random() * 0.45 - 0.22
+        drift: Math.random() * 0.5 - 0.25
       }));
     }
 
     function loopSnow() {
       sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-      sCtx.fillStyle = 'rgba(235, 245, 255, 0.85)';
-      for (const f of flakes) {
+      const speedMult = 1 + blizzardFactor * 9.5;
+      const windX = blizzardFactor * 8.5;
+      const activeCount = Math.floor(80 + blizzardFactor * 50);
+      sCtx.fillStyle = `rgba(238, 247, 255, ${0.85 + blizzardFactor * 0.15})`;
+      for (let i = 0; i < activeCount; i++) {
+        const f = flakes[i];
         sCtx.beginPath();
-        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        sCtx.arc(f.x, f.y, f.r + blizzardFactor * 1.8, 0, Math.PI * 2);
         sCtx.fill();
-        f.y += f.v;
-        f.x += f.drift;
-        if (f.y > snowCanvas.height + 6) {
-          f.y = -6;
-          f.x = Math.random() * snowCanvas.width;
-        }
+        f.y += f.v * speedMult;
+        f.x += f.drift + windX;
+        if (f.y > snowCanvas.height + 10) { f.y = -8; f.x = Math.random() * snowCanvas.width; }
+        if (f.x > snowCanvas.width + 10) { f.x = -8; }
       }
       requestAnimationFrame(loopSnow);
     }
 
-    function spawnFirework(x, y, colors, count = 48) {
+    function spawnFirework(x, y, colors, count = 48, withSound = true) {
+      if (withSound) playFireworkBoom();
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
         const speed = Math.random() * 4.8 + 1.8;
@@ -1062,10 +1228,10 @@
     loopFX();
     window.addEventListener('resize', resizeCanvases);
 
-    // ---------- 3. ССЫЛКИ И СОСТОЯНИЯ ----------
-    const hintPill = document.getElementById('hint-pill');
+    // ==================== 4. ЭЛЕМЕНТЫ И СОСТОЯНИЯ ====================
     const handImg = document.getElementById('hand-img');
-    const snapWave = document.getElementById('snap-wave');
+    const blizzardVeil = document.getElementById('blizzard-veil');
+    const shakeGesture = document.getElementById('shake-gesture');
     const treeContainer = document.getElementById('tree-container');
     const treeBare = document.getElementById('tree-bare');
     const treeLit = document.getElementById('tree-lit');
@@ -1076,48 +1242,29 @@
     const frogFin = document.getElementById('frog-fin');
     const frogEnvGlow = document.getElementById('frog-envelope-glow');
 
-    let canShake = false;
-    let frogDropped = false;
-    let frogReadyForPlane = false;
-    let planeLaunched = false;
-    let plateStep = 0;
+    let canShake = false, frogDropped = false, frogReadyForPlane = false, planeLaunched = false, plateStep = 0;
 
-    // Плавное переключение образа жабки (морфинг)
-    function morphFrog(targetEl, hideEls, duration = 0.45) {
-      gsap.to(hideEls, {
-        opacity: 0,
-        scale: 0.92,
-        duration: duration * 0.85,
-        ease: 'power2.inOut',
-        overwrite: 'auto'
-      });
-      gsap.fromTo(
-        targetEl,
-        { opacity: 0, scale: 0.9 },
-        { opacity: 1, scale: 1, duration: duration, ease: 'back.out(1.35)', overwrite: 'auto' }
-      );
+    function morphFrog(targetEl, hideEls, duration = 0.48) {
+      gsap.to(hideEls, { opacity: 0, scale: 0.92, duration: duration * 0.85, ease: 'power2.inOut', overwrite: 'auto' });
+      gsap.fromTo(targetEl, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration, ease: 'back.out(1.3)', overwrite: 'auto' });
     }
 
-    // ---------- 4. СТАРТ (РАЗРЕШЕНИЕ НА ТРЯСКУ + УХОД ПРЕЛОАДЕРА) ----------
+    // ==================== 5. СТАРТ ====================
     function startExperience() {
-      // Запрашиваем разрешение iOS на датчик движения прямо по нажатию кнопки
+      initAudio();
+
       if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function') {
         DeviceMotionEvent.requestPermission()
-          .then(state => {
-            if (state === 'granted') {
-              window.addEventListener('devicemotion', onMotion);
-            }
-          })
+          .then(state => { if (state === 'granted') window.addEventListener('devicemotion', onMotion); })
           .catch(() => {});
       } else if (window.DeviceMotionEvent) {
         window.addEventListener('devicemotion', onMotion);
       }
 
-      gsap.set(treeContainer, { y: '-94vh' });
-
+      gsap.set(treeContainer, { y: '-96vh' });
       gsap.to('#preloader', {
         opacity: 0,
-        duration: 0.55,
+        duration: 0.6,
         ease: 'power2.inOut',
         onComplete: () => {
           document.getElementById('preloader').style.display = 'none';
@@ -1126,49 +1273,63 @@
       });
     }
 
-    // ---------- 5. СЦЕНА 1: РУКА СТАВИТ ЁЛКУ И ЩЁЛКАЕТ ----------
+    // ==================== 6. СЦЕНА 1: ФИЗИЧНАЯ РУКА + МЕТЕЛЬ-ПЕРЕХОД ====================
     function playIntroScene() {
+      const windObj = { val: 0 };
       const introTL = gsap.timeline();
 
       introTL
-        .to(handImg, { y: '-8%', duration: 1.25, ease: 'power3.out' })
-        .to(treeContainer, { y: 0, duration: 1.25, ease: 'power3.out' }, '<')
-        .to(treeContainer, { scaleY: 0.96, scaleX: 1.03, duration: 0.12, ease: 'power1.out' })
-        .to(treeContainer, { scaleY: 1, scaleX: 1, duration: 0.4, ease: 'elastic.out(1.15, 0.55)' })
-        // Рука щёлкает
-        .to(handImg, { rotation: -14, scale: 0.94, y: '2%', duration: 0.22, ease: 'power2.in' }, '+=0.15')
-        .to(snapWave, { scale: 9, opacity: 0.95, duration: 0.7, ease: 'power2.out' })
-        .to(snapWave, { opacity: 0, duration: 0.2 }, '-=0.22')
+        // Неспешный, весомый спуск руки с ёлкой
+        .to(handImg, { y: '-12%', rotation: 3, duration: 1.85, ease: 'power2.out' })
+        .to(treeContainer, { y: 0, rotation: 2, duration: 1.85, ease: 'power2.out' }, '<')
+        // Лёгкий "тук" при касании сугроба
+        .add(() => playThud())
+        .to(treeContainer, { scaleY: 0.955, scaleX: 1.03, rotation: -1, duration: 0.16, ease: 'power1.out' })
+        .to(treeContainer, { scaleY: 1, scaleX: 1, rotation: 0, duration: 0.55, ease: 'elastic.out(1.1, 0.5)' })
+        // Рука чуть приотпускает и выравнивается
+        .to(handImg, { y: '-18%', rotation: 0, duration: 0.55, ease: 'power2.inOut' }, '-=0.35')
+        // Щелчок пальцами
+        .to(handImg, { rotation: -12, scale: 0.94, y: '-6%', duration: 0.28, ease: 'power2.in' }, '+=0.25')
         .add(() => {
-          spawnFirework(window.innerWidth * 0.5, window.innerHeight * 0.36, ['#7ec8ff', '#ffffff', '#f5d78e'], 36);
-        }, '-=0.68')
-        .to(treeLit, { opacity: 1, duration: 0.7, ease: 'power2.out' }, '-=0.62')
-        .to(treeBare, { opacity: 0, duration: 0.7, ease: 'power2.out' }, '-=0.65')
-        .to(treeGlow, { opacity: 1, duration: 0.85 }, '-=0.6')
-        .to(handImg, { y: '-130%', opacity: 0, duration: 0.85, ease: 'power2.in' }, '-=0.25')
+          playSnap();
+          playWindWhoosh(1.9);
+        })
+        // Поднимается красивая метель, которая заметает экран
+        .to(windObj, {
+          val: 1,
+          duration: 0.75,
+          ease: 'power2.in',
+          onUpdate: () => { blizzardFactor = windObj.val; }
+        })
+        .to(blizzardVeil, { opacity: 0.95, duration: 0.75, ease: 'power2.in' }, '<')
+        .to(handImg, { y: '-135%', opacity: 0, duration: 0.7, ease: 'power2.in' }, '<')
+        // Внутри метели незаметно меняем ёлку на украшенную
         .add(() => {
-          gsap.to(treeGlow, { opacity: 0.45, scale: 1.06, duration: 1.7, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+          gsap.set(treeBare, { opacity: 0 });
+          gsap.set(treeLit, { opacity: 1 });
+          gsap.set(treeGlow, { opacity: 0.85 });
+          playChime();
+        })
+        // Метель плавно рассеивается, открывая сияющую ёлку
+        .to(blizzardVeil, { opacity: 0, duration: 1.15, ease: 'power2.out' })
+        .to(windObj, {
+          val: 0,
+          duration: 1.25,
+          ease: 'power2.out',
+          onUpdate: () => { blizzardFactor = windObj.val; }
+        }, '<')
+        .add(() => {
+          gsap.to(treeGlow, { opacity: 0.45, scale: 1.06, duration: 1.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
           canShake = true;
-          showHint(`<span class="phone-wiggle">📱</span> Потряси телефон! (или нажми на ёлку)`);
+          gsap.to(shakeGesture, { opacity: 1, duration: 0.45 });
         });
-    }
-
-    function showHint(html) {
-      hintPill.innerHTML = html;
-      gsap.to(hintPill, { opacity: 1, duration: 0.35, pointerEvents: 'auto' });
-    }
-
-    function hideHint() {
-      gsap.to(hintPill, { opacity: 0, duration: 0.25, pointerEvents: 'none' });
     }
 
     function onMotion(e) {
       if (!canShake || frogDropped) return;
       const acc = e.accelerationIncludingGravity;
       if (!acc) return;
-      if (Math.abs(acc.x) + Math.abs(acc.y) + Math.abs(acc.z) > 25) {
-        triggerFrogDrop();
-      }
+      if (Math.abs(acc.x) + Math.abs(acc.y) + Math.abs(acc.z) > 25) triggerFrogDrop();
     }
 
     function handleTreeTap() {
@@ -1176,33 +1337,36 @@
       triggerFrogDrop();
     }
 
-    // ---------- 6. СЦЕНА 2: ПАДЕНИЕ ЖАБКИ С ЁЛКИ ----------
+    // ==================== 7. СЦЕНА 2: ПАДЕНИЕ ЖАБКИ ====================
     function triggerFrogDrop() {
       frogDropped = true;
-      hideHint();
+      gsap.to(shakeGesture, { opacity: 0, duration: 0.25 });
 
       const dropTL = gsap.timeline();
       dropTL
-        .to(treeContainer, { rotation: -4.2, duration: 0.08, repeat: 5, yoyo: true, ease: 'sine.inOut' })
+        .to(treeContainer, { rotation: -4, duration: 0.09, repeat: 5, yoyo: true, ease: 'sine.inOut' })
         .to(treeContainer, { rotation: 0, duration: 0.28, ease: 'power2.out' })
         .set(frogWrap, { opacity: 1, y: '-42vh', scale: 0.72 })
         .set(frogMain, { opacity: 1, scale: 1 })
-        .to(frogWrap, { y: 0, scale: 1, duration: 0.95, ease: 'bounce.out' }, '-=0.18')
-        .add(() => morphFrog(frogEnv, [frogMain], 0.55), '+=0.28')
+        .add(() => playBoing(), '-=0.1')
+        .to(frogWrap, { y: 0, scale: 1, duration: 0.95, ease: 'bounce.out' }, '-=0.15')
+        .add(() => {
+          playPaperRustle();
+          morphFrog(frogEnv, [frogMain], 0.55);
+        }, '+=0.3')
         .to(frogEnvGlow, { opacity: 1, duration: 0.55 }, '<')
         .add(() => {
           frogReadyForPlane = true;
           gsap.to(frogWrap, { y: -7, duration: 1.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-          gsap.to(frogEnvGlow, { scale: 1.12, opacity: 0.7, duration: 1.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-          showHint('Нажми на конверт у жабки 💌');
+          gsap.to(frogEnvGlow, { scale: 1.12, opacity: 0.72, duration: 1.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
         }, '+=0.2');
     }
 
-    // ---------- 7. СЦЕНА 3: САМОЛЁТИК И ПЕРВОЕ ПИСЬМО ----------
+    // ==================== 8. СЦЕНА 3: САМОЛЁТИК ====================
     function handleFrogTap() {
       if (!frogReadyForPlane || planeLaunched) return;
       planeLaunched = true;
-      hideHint();
+      playPaperRustle();
 
       gsap.killTweensOf(frogWrap);
       gsap.killTweensOf(frogEnvGlow);
@@ -1228,35 +1392,26 @@
         })
         .to(plane, { scale: 4.8, opacity: 0, duration: 0.48, ease: 'power2.in' }, '-=0.35')
         .add(() => {
+          playPaperRustle();
           const ov = document.getElementById('letter-overlay');
           ov.style.display = 'flex';
-          gsap.fromTo(
-            '#letter-card-box',
-            { scale: 0.85, opacity: 0, y: 26 },
-            { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.18)' }
-          );
+          gsap.fromTo('#letter-card-box', { scale: 0.86, opacity: 0, y: 24 }, { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.18)' });
         });
     }
 
-    // ---------- 8. СЦЕНА 4: ВТОРОЕ ПИСЬМО (ЧИСТОЕ 3D-РАСКРЫТИЕ) ----------
+    // ==================== 9. СЦЕНА 4: ВТОРОЕ ПИСЬМО ====================
     function openSecondLetter() {
+      playPaperRustle();
       const wrap = document.getElementById('unfold-wrap');
       const paper = document.getElementById('unfold-paper');
       wrap.style.display = 'flex';
-      gsap.fromTo(
-        wrap,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.3, ease: 'power2.out' }
-      );
-      gsap.fromTo(
-        paper,
-        { scale: 0.35, rotateX: -65, opacity: 0 },
-        { scale: 1, rotateX: 0, opacity: 1, duration: 0.78, ease: 'back.out(1.15)' }
-      );
+      gsap.fromTo(wrap, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+      gsap.fromTo(paper, { scale: 0.35, rotateX: -62, opacity: 0 }, { scale: 1, rotateX: 0, opacity: 1, duration: 0.78, ease: 'back.out(1.15)' });
     }
 
-    // ---------- 9. СЦЕНА 5: КОМКАНИЕ И 3D-КАРТОЧКА ----------
+    // ==================== 10. СЦЕНА 5: КОМКАНИЕ И 3D-КАРТОЧКА ====================
     function acceptInvite() {
+      playPaperRustle();
       const paper = document.getElementById('unfold-paper');
       const ball = document.getElementById('crumple-ball');
       const trick = document.getElementById('card-trick-overlay');
@@ -1272,7 +1427,6 @@
           document.getElementById('unfold-wrap').style.display = 'none';
           trick.style.display = 'flex';
 
-          // Бумажный мячик вылетает в сторону по дуге
           gsap.fromTo(
             ball,
             { scale: 0.9, opacity: 1, x: 0, y: 0, rotation: 0 },
@@ -1301,15 +1455,15 @@
     function handlePlateTap() {
       const plate = document.getElementById('plate-3d');
       const bubble = document.getElementById('frog-bubble');
-      const hint = document.getElementById('plate-hint');
 
       if (plateStep === 0) {
         plateStep = 1;
+        playPaperRustle();
         gsap.to(plate, { rotationY: 180, duration: 0.7, ease: 'back.out(1.25)' });
-        hint.textContent = 'Слишком мелко? Нажми ещё раз!';
       } else if (plateStep === 1) {
         plateStep = 2;
-        gsap.to(bubble, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' });
+        playTsk();
+        gsap.to(bubble, { opacity: 1, scale: 1, duration: 0.28, ease: 'back.out(2)' });
         gsap.to('#trick-frog', { y: -8, duration: 0.13, repeat: 3, yoyo: true });
 
         gsap.to(plate, {
@@ -1319,16 +1473,17 @@
           delay: 0.55,
           ease: 'power2.in',
           onComplete: () => {
+            playChime();
             document.getElementById('card-trick-overlay').style.display = 'none';
             const certOv = document.getElementById('cert-overlay');
             certOv.style.display = 'flex';
-            gsap.fromTo('#certificate-card', { scale: 0.32, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.65, ease: 'back.out(1.3)' });
+            gsap.fromTo('#cert-holder-stage', { scale: 0.34, opacity: 0, y: 40 }, { scale: 1, opacity: 1, y: 0, duration: 0.68, ease: 'back.out(1.28)' });
           }
         });
       }
     }
 
-    // ---------- 10. ДАТА И TELEGRAM ----------
+    // ==================== 11. ДАТА И TELEGRAM ====================
     function showDatePicker() {
       document.getElementById('date-question-box').style.display = 'none';
       document.getElementById('date-picker-box').style.display = 'block';
@@ -1344,6 +1499,7 @@
     }
 
     function finalizeCertificate() {
+      playChime();
       document.getElementById('date-question-box').style.display = 'none';
       document.getElementById('date-picker-box').style.display = 'none';
       document.getElementById('share-box').style.display = 'block';
@@ -1357,11 +1513,7 @@
           const file = new File([blob], 'sertifikat-lerochka-2027.png', { type: 'image/png' });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             try {
-              await navigator.share({
-                files: [file],
-                title: 'Сертификат на свидание',
-                text: 'Мой сертификат на свидание! ❤️'
-              });
+              await navigator.share({ files: [file], title: 'Сертификат на свидание' });
             } catch (_) {}
           } else {
             const link = document.createElement('a');
@@ -1378,9 +1530,9 @@
       }
     }
 
-    // ---------- 11. ФИНАЛ (САЛЮТ + МАРКЕР + ОГОНЁК, БЕЗ ЧЁРНОГО РОЛЕТА) ----------
+    // ==================== 12. ФИНАЛ ====================
     function startFinale() {
-      gsap.to('#certificate-card', {
+      gsap.to('#cert-holder-stage', {
         scale: 0.16,
         y: 250,
         opacity: 0,
@@ -1389,30 +1541,29 @@
         onComplete: () => {
           document.getElementById('cert-overlay').style.display = 'none';
 
-          // Плавный переход к праздничной жабке с огоньком под ёлкой
           gsap.set(frogWrap, { y: 0, scale: 1.1 });
           morphFrog(frogFin, [frogMain, frogEnv], 0.55);
           gsap.to(frogWrap, { y: -9, duration: 1.35, repeat: -1, yoyo: true, ease: 'sine.inOut' });
 
           const colors = ['#7ec8ff', '#f5d78e', '#ffffff', '#ff9ec4', '#5ca8ff'];
-          spawnFirework(window.innerWidth * 0.28, window.innerHeight * 0.22, colors, 54);
-          setTimeout(() => spawnFirework(window.innerWidth * 0.72, window.innerHeight * 0.20, colors, 54), 380);
-          setTimeout(() => spawnFirework(window.innerWidth * 0.50, window.innerHeight * 0.15, colors, 62), 820);
+          spawnFirework(window.innerWidth * 0.28, window.innerHeight * 0.22, colors, 54, true);
+          setTimeout(() => spawnFirework(window.innerWidth * 0.72, window.innerHeight * 0.20, colors, 54, true), 420);
+          setTimeout(() => spawnFirework(window.innerWidth * 0.50, window.innerHeight * 0.15, colors, 62, true), 860);
 
           const finTL = gsap.timeline();
           finTL
             .to('#finale-text', { opacity: 1, duration: 0.75, ease: 'power2.out' })
             .to('#marker-name', { clipPath: 'inset(0 0% 0 0)', duration: 1.4, ease: 'power1.inOut' }, '+=0.85')
-            .add(() => spawnFirework(window.innerWidth * 0.50, window.innerHeight * 0.28, ['#ff9ec4', '#f5d78e', '#fff'], 52))
+            .add(() => spawnFirework(window.innerWidth * 0.50, window.innerHeight * 0.28, ['#ff9ec4', '#f5d78e', '#fff'], 52, true))
             .add(() => {
               document.getElementById('replay-btn').classList.add('show');
-              // Лёгкие периодические салюты в фоне
               setInterval(() => {
                 spawnFirework(
                   window.innerWidth * (0.2 + Math.random() * 0.6),
                   window.innerHeight * (0.14 + Math.random() * 0.22),
                   colors,
-                  40
+                  40,
+                  false
                 );
               }, 2600);
             }, '+=1.0');
