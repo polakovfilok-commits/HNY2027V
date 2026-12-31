@@ -1,1 +1,1364 @@
-<h1>Скоро тут буде сюрприз</h1>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>С Новым годом, Лерочка ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg-top: #04091a;
+      --bg-mid: #0a1738;
+      --bg-bot: #102552;
+      --accent: #7ec8ff;
+      --accent-soft: #b8e1ff;
+      --gold: #f5d78e;
+      --card-bg: rgba(12, 25, 56, 0.92);
+      --paper: #fdfaf3;
+      --ink: #1a2438;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      color: #f4f8ff;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Снег */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Салют */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* Общая сцена */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    /* Дальний ночной лес */
+    .forest-bg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 45%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .snow-ground {
+      position: absolute;
+      bottom: -8px;
+      left: -10%;
+      width: 120%;
+      height: 18vh;
+      background: radial-gradient(ellipse at 50% 0%, #dceeff 0%, #b5d3f2 45%, #7da3cc 100%);
+      border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+      box-shadow: 0 -10px 40px rgba(126, 200, 255, 0.25);
+      z-index: 2;
+    }
+
+    /* Большая рука сверху */
+    #giant-hand {
+      position: absolute;
+      top: -260px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+      height: 220px;
+      z-index: 15;
+      transition: top 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s ease;
+      pointer-events: none;
+    }
+
+    #giant-hand.holding-tree {
+      top: -30px;
+    }
+
+    #giant-hand.snapping {
+      top: 40px;
+      transform: translateX(-50%) rotate(-12deg) scale(0.95);
+    }
+
+    #giant-hand.gone {
+      top: -280px;
+      opacity: 0;
+    }
+
+    /* Вспышка щелчка */
+    .snap-ring {
+      position: absolute;
+      top: 190px;
+      left: 50%;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-soft);
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      z-index: 16;
+      pointer-events: none;
+    }
+
+    .snap-ring.active {
+      animation: snapPulse 0.7s ease-out forwards;
+    }
+
+    @keyframes snapPulse {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(7); opacity: 0; }
+    }
+
+    /* Ёлка */
+    #tree-wrap {
+      position: absolute;
+      bottom: 12vh;
+      left: 50%;
+      transform: translateX(-50%) translateY(-85vh);
+      width: min(84vw, 340px);
+      z-index: 6;
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    #tree-wrap.placed {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #tree-wrap.shake {
+      animation: treeShake 0.45s ease-in-out 2;
+    }
+
+    @keyframes treeShake {
+      0%, 100% { transform: translateX(-50%) rotate(0deg); }
+      20% { transform: translateX(-50%) rotate(-4deg); }
+      40% { transform: translateX(-50%) rotate(4deg); }
+      60% { transform: translateX(-50%) rotate(-3deg); }
+      80% { transform: translateX(-50%) rotate(2.5deg); }
+    }
+
+    .tree-lights {
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .tree-lights.lit {
+      opacity: 1;
+      animation: twinkle 1.8s infinite alternate ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0% { filter: drop-shadow(0 0 6px #7ec8ff); }
+      100% { filter: drop-shadow(0 0 18px #b8e1ff); }
+    }
+
+    /* Подсказки сверху */
+    #hint-pill {
+      position: absolute;
+      top: max(24px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 23, 56, 0.82);
+      border: 1px solid rgba(126, 200, 255, 0.45);
+      backdrop-filter: blur(10px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #eaf5ff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 18;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    #hint-pill.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .shake-icon {
+      display: inline-block;
+      animation: phoneWiggle 0.9s infinite ease-in-out;
+    }
+
+    @keyframes phoneWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-16deg); }
+      75% { transform: rotate(16deg); }
+    }
+
+    /* Жабка (bufo marinus) */
+    #frog-scene {
+      position: absolute;
+      bottom: 4.5vh;
+      left: 50%;
+      transform: translateX(-50%) translateY(-48vh) scale(0.8);
+      opacity: 0;
+      z-index: 10;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+
+    #frog-scene.landed {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    #frog-scene.finale-center {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-2vh) scale(1.1);
+      z-index: 26;
+    }
+
+    .frog-svg {
+      width: 92px;
+      height: auto;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+    }
+
+    .santa-hat {
+      display: none;
+    }
+
+    .santa-hat.show {
+      display: block;
+    }
+
+    .sparkler-wrap {
+      display: none;
+    }
+
+    .sparkler-wrap.show {
+      display: block;
+    }
+
+    .sparkler-glow {
+      animation: sparkPulse 0.18s infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes sparkPulse {
+      0% { transform: scale(0.85) rotate(-8deg); opacity: 0.85; }
+      100% { transform: scale(1.25) rotate(12deg); opacity: 1; }
+    }
+
+    /* Огромный конверт рядом с жабкой */
+    #big-envelope {
+      width: 118px;
+      height: 82px;
+      position: relative;
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(0.2);
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+      animation: envFloat 1.8s infinite ease-in-out;
+      filter: drop-shadow(0 0 14px rgba(126, 200, 255, 0.65));
+    }
+
+    #big-envelope.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @keyframes envFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    /* Бумажный самолётик */
+    #paper-plane {
+      position: fixed;
+      width: 72px;
+      height: 72px;
+      left: 50%;
+      top: 78%;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    #paper-plane.fly {
+      animation: planeFlight 1.9s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+
+    @keyframes planeFlight {
+      0%   { opacity: 1; left: 56%; top: 82%; transform: translate(-50%, -50%) scale(0.6) rotate(-20deg); }
+      25%  { opacity: 1; left: 82%; top: 55%; transform: translate(-50%, -50%) scale(0.95) rotate(-65deg); }
+      55%  { opacity: 1; left: 22%; top: 28%; transform: translate(-50%, -50%) scale(1.1) rotate(130deg); }
+      80%  { opacity: 1; left: 50%; top: 48%; transform: translate(-50%, -50%) scale(1.6) rotate(15deg); }
+      100% { opacity: 0; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(4.5) rotate(0deg); }
+    }
+
+    /* Оверлеи писем */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 9, 26, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 40;
+      display: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: max(24px, env(safe-area-inset-top)) 18px 40px;
+    }
+
+    .overlay.show {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.45s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .letter-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(126, 200, 255, 0.35);
+      position: relative;
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+
+    .letter-card h2 {
+      font-family: 'Playfair Display', serif;
+      color: #0e2a5c;
+      margin: 0 0 14px;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .letter-card p {
+      margin: 0 0 14px;
+    }
+
+    .letter-footer {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .signature-fil {
+      font-family: 'Caveat', cursive;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0e2a5c;
+      margin-bottom: -6px;
+      padding-right: 8px;
+    }
+
+    /* Вторая жабка с конвертом внизу первого письма */
+    .second-frog-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(14, 42, 92, 0.25);
+    }
+
+    .second-frog-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .mini-hint {
+      font-size: 12.5px;
+      color: #4f6488;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* Разворачивание второго письма */
+    #unfold-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper);
+      padding: 26px 22px;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    #unfold-wrap.show {
+      display: flex;
+      animation: unfoldMulti 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes unfoldMulti {
+      0%   { clip-path: inset(44% 38% 44% 38% round 16px); opacity: 0.4; }
+      30%  { clip-path: inset(32% 16% 32% 16% round 14px); opacity: 1; }
+      65%  { clip-path: inset(12% 10% 12% 10% round 12px); opacity: 1; }
+      100% { clip-path: inset(0% 0% 0% 0% round 0px); opacity: 1; }
+    }
+
+    .invite-content {
+      max-width: 400px;
+      color: var(--ink);
+      font-size: 16.5px;
+      line-height: 1.65;
+    }
+
+    .invite-content h2 {
+      font-family: 'Playfair Display', serif;
+      color: #0e2a5c;
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      margin-top: 26px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #133b7a 0%, #0b2452 100%);
+      color: #fff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(11, 36, 82, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.95);
+    }
+
+    .btn-secondary {
+      background: #e6f1ff;
+      color: #0e2a5c;
+      border: 1.5px solid #9cc7f2;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.95);
+    }
+
+    /* Сцена комкания и пластинки-карточки */
+    #card-trick-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 9, 26, 0.94);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    #card-trick-overlay.show {
+      display: flex;
+    }
+
+    .crumple-ball {
+      width: 68px;
+      height: 68px;
+      background: var(--paper);
+      border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
+      box-shadow: inset -6px -8px 12px rgba(0, 0, 0, 0.18), 0 6px 16px rgba(0, 0, 0, 0.3);
+      position: absolute;
+      animation: tossAway 0.95s ease-in forwards;
+    }
+
+    @keyframes tossAway {
+      0% { transform: scale(1.2) translate(0, 0) rotate(0deg); opacity: 1; }
+      50% { transform: scale(0.85) translate(110px, -130px) rotate(220deg); opacity: 1; }
+      100% { transform: scale(0.2) translate(220px, -240px) rotate(480deg); opacity: 0; }
+    }
+
+    .plate-card {
+      width: 190px;
+      height: 118px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1b3a73 0%, #0d2148 100%);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.6s ease, width 0.6s ease, height 0.6s ease;
+      position: relative;
+      color: var(--paper);
+    }
+
+    .plate-card.flipped {
+      background: var(--paper);
+      color: #2b3547;
+      border: 2px solid var(--gold);
+      transform: rotateY(180deg);
+    }
+
+    .tiny-text {
+      font-size: 3.6px;
+      line-height: 1.25;
+      transform: rotateY(180deg);
+      padding: 8px;
+      opacity: 0.78;
+    }
+
+    .frog-bubble {
+      background: #fff;
+      color: #0e2a5c;
+      font-weight: 800;
+      font-size: 20px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.25s ease;
+    }
+
+    .frog-bubble.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Полноэкранный сертификат */
+    #cert-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 9, 26, 0.94);
+      z-index: 55;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    #cert-overlay.show {
+      display: flex;
+      animation: zoomInCert 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes zoomInCert {
+      from { opacity: 0; transform: scale(0.25); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    #certificate-card {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(160deg, #0b1e44 0%, #102b5e 50%, #091836 100%);
+      border: 2.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 26px 20px;
+      color: #f9f6ef;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .cert-inner-border {
+      border: 1px dashed rgba(245, 215, 142, 0.55);
+      border-radius: 14px;
+      padding: 18px 14px;
+    }
+
+    .cert-badge {
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .cert-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      margin: 0 0 12px;
+      color: #fff;
+    }
+
+    .cert-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #dceaff;
+      margin: 0 0 14px;
+    }
+
+    .cert-date-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 215, 142, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+
+    .cert-date-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.8px;
+    }
+
+    .cert-sign {
+      margin-top: 14px;
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      color: var(--accent-soft);
+    }
+
+    .date-change-box {
+      margin-top: 16px;
+      text-align: center;
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .date-change-box p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: #dceaff;
+    }
+
+    #custom-date-input {
+      background: #fff;
+      color: #0e2a5c;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .share-link-btn {
+      margin-top: 14px;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: underline;
+    }
+
+    /* Финальная надпись салюта */
+    #finale-text {
+      position: fixed;
+      top: 16%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 28;
+      width: 92%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    #finale-text.show {
+      opacity: 1;
+    }
+
+    .firework-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 7vw, 38px);
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 0 14px #7ec8ff, 0 0 28px #4da6ff;
+      letter-spacing: 1px;
+    }
+
+    .marker-name {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(36px, 9.5vw, 52px);
+      font-weight: 700;
+      color: #ffe2f0;
+      text-shadow: 0 0 14px rgba(255, 130, 185, 0.85);
+      margin-top: 6px;
+      opacity: 0;
+      transform: translateY(10px) scale(0.92);
+      transition: all 0.7s ease;
+    }
+
+    .marker-name.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Чёрный ролет в конце */
+    #curtain {
+      position: fixed;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #03050a;
+      z-index: 100;
+      transition: top 1.9s cubic-bezier(0.45, 0, 0.25, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 42px;
+    }
+
+    #curtain.closed {
+      top: 0;
+    }
+
+    #curtain-hand {
+      position: absolute;
+      bottom: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 38px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+    }
+
+    #replay-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snow-canvas"></canvas>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Подсказка -->
+  <div id="hint-pill"></div>
+
+  <!-- Вспышка щелчка -->
+  <div id="snap-ring" class="snap-ring"></div>
+
+  <!-- Большая рука сверху -->
+  <div id="giant-hand">
+    <svg viewBox="0 0 180 220" width="180" height="220">
+      <!-- Рукав -->
+      <rect x="46" y="0" width="88" height="62" rx="18" fill="#182b52" />
+      <rect x="44" y="54" width="92" height="16" rx="8" fill="#dceeff" />
+      <!-- Кисть -->
+      <path d="M58 68 C52 105, 50 135, 62 158 C72 176, 108 176, 118 158 C130 135, 128 105, 122 68 Z" fill="#f3cbb0"/>
+      <!-- Два пальца (указательный и большой) -->
+      <path d="M68 148 L76 206 C78 214, 90 214, 92 204 L92 152 Z" fill="#eab898"/>
+      <path d="M112 146 L104 205 C102 213, 90 213, 88 203 L90 150 Z" fill="#f5d3bc"/>
+    </svg>
+  </div>
+
+  <!-- Основная сцена -->
+  <div class="stage">
+    <!-- Дальний ночной лес -->
+    <svg class="forest-bg" viewBox="0 0 400 220" preserveAspectRatio="none">
+      <path d="M0,220 L0,160 L22,115 L38,155 L58,100 L78,150 L98,125 L120,170 L145,120 L168,165 L200,130 L225,160 L250,105 L278,155 L302,118 L328,162 L352,110 L376,158 L400,135 L400,220 Z" fill="#07122b" opacity="0.85"/>
+      <path d="M0,220 L0,185 L35,148 L64,190 L95,155 L130,192 L175,158 L215,195 L260,150 L295,188 L335,152 L370,190 L400,165 L400,220 Z" fill="#0c1c3e" opacity="0.9"/>
+    </svg>
+
+    <div class="snow-ground"></div>
+
+    <!-- Главная ёлка -->
+    <div id="tree-wrap" onclick="handleTreeTap()">
+      <svg viewBox="0 0 300 380" width="100%" height="auto">
+        <!-- Ствол -->
+        <rect x="132" y="315" width="36" height="48" rx="4" fill="#4a3121"/>
+        <!-- Ярусы ёлки -->
+        <polygon points="150,26 95,120 205,120" fill="#0f3e3b"/>
+        <polygon points="150,76 68,196 232,196" fill="#0d3533"/>
+        <polygon points="150,136 44,274 256,274" fill="#0b2c2a"/>
+        <polygon points="150,196 24,330 276,330" fill="#092322"/>
+        <!-- Снег на ветках -->
+        <path d="M150,26 L130,60 Q145,54 150,62 Q158,54 170,60 Z" fill="#dceeff" opacity="0.85"/>
+        <path d="M98,116 Q125,108 150,120 Q178,108 202,116 L192,126 Q150,118 108,126 Z" fill="#dceeff" opacity="0.72"/>
+        <path d="M68,192 Q110,180 150,194 Q192,180 232,192 L220,204 Q150,194 80,204 Z" fill="#dceeff" opacity="0.65"/>
+
+        <!-- Гирлянда и игрушки (зажигаются по щелчку) -->
+        <g id="tree-lights" class="tree-lights">
+          <!-- Звезда -->
+          <polygon points="150,6 156,20 172,21 160,31 164,46 150,38 136,46 140,31 128,21 144,20" fill="#f5d78e"/>
+          <!-- Нити гирлянды -->
+          <path d="M114,96 Q150,122 186,96" fill="none" stroke="#9ad4ff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M84,172 Q150,212 216,172" fill="none" stroke="#b8e1ff" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M58,248 Q150,296 242,248" fill="none" stroke="#9ad4ff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M40,308 Q150,348 260,308" fill="none" stroke="#b8e1ff" stroke-width="4" stroke-linecap="round"/>
+          <!-- Шары -->
+          <circle cx="132" cy="108" r="7" fill="#7ec8ff"/>
+          <circle cx="168" cy="102" r="6" fill="#f5d78e"/>
+          <circle cx="110" cy="176" r="8" fill="#dceeff"/>
+          <circle cx="156" cy="186" r="9" fill="#5ca8ff"/>
+          <circle cx="198" cy="172" r="7" fill="#f5d78e"/>
+          <circle cx="94" cy="252" r="9" fill="#7ec8ff"/>
+          <circle cx="138" cy="266" r="10" fill="#e6f4ff"/>
+          <circle cx="184" cy="256" r="9" fill="#4f9bff"/>
+          <circle cx="222" cy="242" r="7" fill="#f5d78e"/>
+          <circle cx="78" cy="306" r="9" fill="#dceeff"/>
+          <circle cx="126" cy="316" r="8" fill="#7ec8ff"/>
+          <circle cx="176" cy="318" r="9" fill="#f5d78e"/>
+          <circle cx="224" cy="304" r="9" fill="#5ca8ff"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Жабка и огромный конверт -->
+    <div id="frog-scene">
+      <svg class="frog-svg" viewBox="0 0 120 110">
+        <!-- Новогодняя шапочка (появится в финале) -->
+        <g id="frog-hat" class="santa-hat">
+          <path d="M36,36 Q60,-6 92,30 Z" fill="#d9384a"/>
+          <rect x="34" y="30" width="54" height="10" rx="5" fill="#ffffff"/>
+          <circle cx="92" cy="30" r="8" fill="#ffffff"/>
+        </g>
+        <!-- Лапы -->
+        <ellipse cx="32" cy="96" rx="18" ry="8" fill="#7b6844"/>
+        <ellipse cx="88" cy="96" rx="18" ry="8" fill="#7b6844"/>
+        <!-- Тело Bufo marinus -->
+        <ellipse cx="60" cy="68" rx="40" ry="32" fill="#8f784d"/>
+        <ellipse cx="60" cy="76" rx="28" ry="18" fill="#cbb78c"/>
+        <!-- Пятнышки -->
+        <circle cx="38" cy="58" r="4" fill="#6b5835"/>
+        <circle cx="82" cy="62" r="5" fill="#6b5835"/>
+        <circle cx="48" cy="48" r="3" fill="#6b5835"/>
+        <!-- Глаза -->
+        <circle cx="42" cy="40" r="11" fill="#8f784d"/>
+        <circle cx="78" cy="40" r="11" fill="#8f784d"/>
+        <circle cx="42" cy="40" r="6.5" fill="#f5d78e"/>
+        <circle cx="78" cy="40" r="6.5" fill="#f5d78e"/>
+        <circle cx="43" cy="40" r="3.5" fill="#18120c"/>
+        <circle cx="79" cy="40" r="3.5" fill="#18120c"/>
+        <circle cx="41" cy="38" r="1.4" fill="#fff"/>
+        <circle cx="77" cy="38" r="1.4" fill="#fff"/>
+        <!-- Румянец и улыбка -->
+        <ellipse cx="32" cy="58" rx="5" ry="3" fill="#e8949e" opacity="0.6"/>
+        <ellipse cx="88" cy="58" rx="5" ry="3" fill="#e8949e" opacity="0.6"/>
+        <path d="M44,62 Q60,72 76,62" fill="none" stroke="#3a2d18" stroke-width="3" stroke-linecap="round"/>
+        <!-- Бенгальский огонёк (для финала) -->
+        <g id="frog-sparkler" class="sparkler-wrap">
+          <line x1="94" y1="68" x2="112" y2="28" stroke="#c8d0dc" stroke-width="2.5"/>
+          <g class="sparkler-glow" style="transform-origin: 112px 28px;">
+            <path d="M112,12 L114,26 L128,28 L114,30 L112,44 L110,30 L96,28 L110,26 Z" fill="#fff6c2"/>
+            <circle cx="112" cy="28" r="5" fill="#ffffff"/>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Огромный конверт -->
+      <div id="big-envelope" onclick="launchPlane()">
+        <svg viewBox="0 0 120 84" width="118" height="82">
+          <rect x="2" y="2" width="116" height="80" rx="8" fill="#fdfaf3" stroke="#7ec8ff" stroke-width="2.5"/>
+          <polygon points="4,4 60,48 116,4" fill="#e8f3ff" stroke="#7ec8ff" stroke-width="1.5"/>
+          <circle cx="60" cy="48" r="10" fill="#d9384a"/>
+          <text x="60" y="52" font-size="11" text-anchor="middle" fill="#fff">❤</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Самолётик -->
+  <svg id="paper-plane" viewBox="0 0 80 80">
+    <polygon points="76,40 8,14 24,40 8,66" fill="#fdfaf3" stroke="#7ec8ff" stroke-width="2"/>
+    <polygon points="76,40 24,40 34,54" fill="#cfe6ff"/>
+  </svg>
+
+  <!-- Первое письмо (Поздравление) -->
+  <div id="letter-overlay" class="overlay">
+    <div class="letter-card">
+      <h2>С Новым годом, Лерочка ✨</h2>
+      <p>Надеюсь, мой подарок хоть немного согреет тебя в морозные дни и пригреет твою душу. Хочу, чтобы сегодня ты не думала о насущном, проблемах и сложных ситуациях, а просто отдохнула, побыла рядом и хорошо провела время.</p>
+      <p>Я хочу сказать тебе спасибо за этот год: за то, что была со мной и в радости, и в горе, за каждый поцелуй, обнимашку и тёплые слова. Я хочу прожить с тобой ещё не один такой год — ну, или немного лучше, чем этот) В наступающем году желаю просто быть собой и любить себя — так сильно, как люблю я, у тебя не получится, конечно, но всё же)</p>
+      <p>Люблю тебя очень сильно, моя любимая 💋</p>
+
+      <div class="letter-footer">
+        <div class="signature-fil">Твой Fil.</div>
+      </div>
+
+      <!-- Вторая жабка с ещё одним конвертом -->
+      <div class="second-frog-box">
+        <div class="second-frog-row" onclick="openSecondLetter()">
+          <svg viewBox="0 0 120 110" width="66" height="60">
+            <ellipse cx="32" cy="96" rx="18" ry="8" fill="#7b6844"/>
+            <ellipse cx="88" cy="96" rx="18" ry="8" fill="#7b6844"/>
+            <ellipse cx="60" cy="68" rx="40" ry="32" fill="#8f784d"/>
+            <ellipse cx="60" cy="76" rx="28" ry="18" fill="#cbb78c"/>
+            <circle cx="42" cy="40" r="11" fill="#8f784d"/>
+            <circle cx="78" cy="40" r="11" fill="#8f784d"/>
+            <circle cx="42" cy="40" r="6" fill="#f5d78e"/>
+            <circle cx="78" cy="40" r="6" fill="#f5d78e"/>
+            <circle cx="43" cy="40" r="3" fill="#18120c"/>
+            <circle cx="79" cy="40" r="3" fill="#18120c"/>
+            <path d="M44,62 Q60,72 76,62" fill="none" stroke="#3a2d18" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <svg viewBox="0 0 100 68" width="76" height="52" style="filter: drop-shadow(0 4px 10px rgba(14,42,92,0.25));">
+            <rect x="2" y="2" width="96" height="64" rx="7" fill="#fff" stroke="#133b7a" stroke-width="2.5"/>
+            <polygon points="4,4 50,40 96,4" fill="#dceeff" stroke="#133b7a" stroke-width="1.5"/>
+            <circle cx="50" cy="40" r="8" fill="#d9384a"/>
+          </svg>
+        </div>
+        <div class="mini-hint">Нажми на второе письмо 💌</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Второе письмо (Приглашение на свидание) -->
+  <div id="unfold-wrap">
+    <div class="invite-content">
+      <h2>Маленький вопрос…</h2>
+      <p>В этот день я бы уже никуда не ходил, а просто побыл рядом с тобой — в тепле, с вкусняшками и салатиками) А что ты думаешь насчёт завтра?</p>
+      <p><strong>Лерочка, ты пойдёшь со мной на свидание?</strong></p>
+      <p>Это не что-то модное — не ресторан и не клуб, а обычный парк. Но я уверен, что с тобой там будет очень красиво) Пойдёшь?</p>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="acceptInvite()">ДА</button>
+        <button class="btn-secondary" onclick="acceptInvite()">ДА, КОНЕЧНО</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Сцена комкания и карточки-пластинки -->
+  <div id="card-trick-overlay">
+    <div id="frog-bubble" class="frog-bubble">Ц!</div>
+    <div id="plate-card" class="plate-card" onclick="handlePlateTap()">
+      <span id="plate-front" style="font-size:13px; letter-spacing:1.5px; opacity:0.9;">✦ НАЖМИ ✦</span>
+      <div id="plate-back" class="tiny-text" style="display:none;">
+        СЕРТИФИКАТ НА СВИДАНИЕ С ФИЛОМ · ПАРК ГОРЬКОГО · 02.01.2027 · ОБНИМАШКИ, ГОРЯЧИЙ ЧАЙ И ХОРОШЕЕ НАСТРОЕНИЕ ВКЛЮЧЕНЫ
+      </div>
+    </div>
+    <div id="plate-hint" style="color:#b8e1ff; font-size:13.5px; margin-top:16px;">Нажми на карточку</div>
+  </div>
+
+  <!-- Полноэкранный сертификат -->
+  <div id="cert-overlay">
+    <div id="certificate-card">
+      <div class="cert-inner-border">
+        <div class="cert-badge">Официальный документ · № 2027</div>
+        <h3 class="cert-title">Сертификат на свидание</h3>
+        <p class="cert-text">Выдан самой лучшей девушке — <strong>Лерочке</strong>.<br>Место встречи: <strong>Парк Горького</strong> (Одесса).</p>
+        <div class="cert-date-box">
+          <div style="font-size:11px; color:#b8e1ff; text-transform:uppercase; letter-spacing:1px;">Дата свидания</div>
+          <div id="cert-date-display" class="cert-date-val">02.01.2027</div>
+        </div>
+        <p class="cert-text" style="font-size:12.5px; margin-bottom:4px;">Время выберем вместе, как нам будет удобно.</p>
+        <div class="cert-sign">От твоего Fil. ❤️</div>
+      </div>
+    </div>
+
+    <div id="date-question-box" class="date-change-box">
+      <p>Изменить дату?</p>
+      <div class="btn-row" style="margin-top:8px;">
+        <button class="btn-secondary" onclick="showDatePicker()">Да</button>
+        <button class="btn-primary" onclick="finalizeCertificate()">Нет</button>
+      </div>
+    </div>
+
+    <div id="date-picker-box" class="date-change-box" style="display:none;">
+      <p>Выбери удобную дату:</p>
+      <div style="display:flex; justify-content:center; align-items:center;">
+        <input type="date" id="custom-date-input" value="2027-01-02" />
+        <button class="btn-primary" style="padding:10px 18px;" onclick="applyCustomDate()">Готово</button>
+      </div>
+    </div>
+
+    <div id="share-box" style="display:none; text-align:center;">
+      <button class="share-link-btn" onclick="shareCertificate()">Поделиться с мужем сертификатом →</button>
+    </div>
+  </div>
+
+  <!-- Финальная надпись -->
+  <div id="finale-text">
+    <div class="firework-title">С НОВЫМ ГОДОМ ❤️‍🔥</div>
+    <div id="marker-name" class="marker-name">Лерочка 🥳💖</div>
+  </div>
+
+  <!-- Чёрный ролет -->
+  <div id="curtain">
+    <div id="curtain-hand">🤏</div>
+    <button id="replay-btn" onclick="location.reload()">Открыть заново</button>
+  </div>
+
+  <script>
+    // ---------- СНЕГ ----------
+    const snowCanvas = document.getElementById('snow-canvas');
+    const sCtx = snowCanvas.getContext('2d');
+    let flakes = [];
+
+    function resizeCanvases() {
+      snowCanvas.width = fxCanvas.width = window.innerWidth;
+      snowCanvas.height = fxCanvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      flakes = Array.from({ length: 75 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2.8 + 1,
+        v: Math.random() * 1.1 + 0.4,
+        drift: Math.random() * 0.6 - 0.3
+      }));
+    }
+
+    function drawSnow() {
+      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      sCtx.fillStyle = 'rgba(235, 245, 255, 0.85)';
+      for (const f of flakes) {
+        sCtx.beginPath();
+        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        sCtx.fill();
+        f.y += f.v;
+        f.x += f.drift;
+        if (f.y > snowCanvas.height) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
+        }
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    // ---------- САЛЮТ ----------
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fCtx = fxCanvas.getContext('2d');
+    let particles = [];
+
+    function spawnFirework(x, y, colors) {
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42 + Math.random() * 0.15;
+        const speed = Math.random() * 4.5 + 1.8;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          r: Math.random() * 2.8 + 1.2
+        });
+      }
+    }
+
+    function drawFX() {
+      fCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      particles = particles.filter(p => p.alpha > 0.02);
+      for (const p of particles) {
+        fCtx.globalAlpha = p.alpha;
+        fCtx.fillStyle = p.color;
+        fCtx.beginPath();
+        fCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        fCtx.fill();
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.alpha -= 0.014;
+      }
+      fCtx.globalAlpha = 1;
+      requestAnimationFrame(drawFX);
+    }
+
+    resizeCanvases();
+    initSnow();
+    drawSnow();
+    drawFX();
+    window.addEventListener('resize', resizeCanvases);
+
+    // ---------- СЦЕНА 1: РУКА И ЁЛКА ----------
+    const hand = document.getElementById('giant-hand');
+    const treeWrap = document.getElementById('tree-wrap');
+    const treeLights = document.getElementById('tree-lights');
+    const snapRing = document.getElementById('snap-ring');
+    const hintPill = document.getElementById('hint-pill');
+    const frogScene = document.getElementById('frog-scene');
+    const bigEnvelope = document.getElementById('big-envelope');
+
+    let canShake = false;
+    let frogDropped = false;
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        hand.classList.add('holding-tree');
+        treeWrap.classList.add('placed');
+      }, 300);
+
+      setTimeout(() => {
+        hand.classList.add('snapping');
+        snapRing.classList.add('active');
+        treeLights.classList.add('lit');
+      }, 1600);
+
+      setTimeout(() => {
+        hand.classList.add('gone');
+        enableShakeStep();
+      }, 2500);
+    });
+
+    function enableShakeStep() {
+      canShake = true;
+      hintPill.innerHTML = `<span class="shake-icon">📱</span> Потряси телефон! (или нажми на ёлку)`;
+      hintPill.classList.add('show');
+      hintPill.onclick = () => {
+        requestMotionPermission();
+      };
+      if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission !== 'function') {
+        window.addEventListener('devicemotion', onMotion);
+      }
+    }
+
+    function requestMotionPermission() {
+      if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function') {
+        DeviceMotionEvent.requestPermission().then(state => {
+          if (state === 'granted') {
+            window.addEventListener('devicemotion', onMotion);
+          }
+        }).catch(() => {});
+      }
+    }
+
+    function onMotion(e) {
+      if (!canShake || frogDropped) return;
+      const acc = e.accelerationIncludingGravity;
+      if (!acc) return;
+      const power = Math.abs(acc.x) + Math.abs(acc.y) + Math.abs(acc.z);
+      if (power > 28) {
+        triggerFrogDrop();
+      }
+    }
+
+    function handleTreeTap() {
+      if (!canShake || frogDropped) return;
+      requestMotionPermission();
+      triggerFrogDrop();
+    }
+
+    function triggerFrogDrop() {
+      frogDropped = true;
+      hintPill.classList.remove('show');
+      treeWrap.classList.add('shake');
+
+      setTimeout(() => {
+        frogScene.classList.add('landed');
+      }, 450);
+
+      setTimeout(() => {
+        bigEnvelope.classList.add('show');
+        hintPill.innerHTML = 'Нажми на конверт 💌';
+        hintPill.onclick = null;
+        hintPill.classList.add('show');
+      }, 1250);
+    }
+
+    // ---------- СЦЕНА 3: САМОЛЁТИК И ПЕРВОЕ ПИСЬМО ----------
+    let planeLaunched = false;
+    function launchPlane() {
+      if (planeLaunched) return;
+      planeLaunched = true;
+      hintPill.classList.remove('show');
+      bigEnvelope.style.opacity = '0';
+      const plane = document.getElementById('paper-plane');
+      plane.classList.add('fly');
+
+      setTimeout(() => {
+        document.getElementById('letter-overlay').classList.add('show');
+      }, 1700);
+    }
+
+    // ---------- СЦЕНА 4: ВТОРОЕ ПИСЬМО ----------
+    function openSecondLetter() {
+      document.getElementById('unfold-wrap').classList.add('show');
+    }
+
+    // ---------- СЦЕНА 5: КОМКАНИЕ И ПЛАСТИНКА ----------
+    let plateStep = 0;
+
+    function acceptInvite() {
+      document.getElementById('letter-overlay').classList.remove('show');
+      document.getElementById('unfold-wrap').classList.remove('show');
+
+      const trick = document.getElementById('card-trick-overlay');
+      trick.classList.add('show');
+
+      // Мячик бумаги улетает
+      const ball = document.createElement('div');
+      ball.className = 'crumple-ball';
+      trick.appendChild(ball);
+      setTimeout(() => ball.remove(), 1000);
+    }
+
+    function handlePlateTap() {
+      const card = document.getElementById('plate-card');
+      const front = document.getElementById('plate-front');
+      const back = document.getElementById('plate-back');
+      const bubble = document.getElementById('frog-bubble');
+      const hint = document.getElementById('plate-hint');
+
+      if (plateStep === 0) {
+        plateStep = 1;
+        card.classList.add('flipped');
+        front.style.display = 'none';
+        back.style.display = 'block';
+        hint.textContent = 'Слишком мелко? Нажми ещё раз!';
+      } else if (plateStep === 1) {
+        plateStep = 2;
+        bubble.classList.add('show');
+        setTimeout(() => {
+          document.getElementById('card-trick-overlay').classList.remove('show');
+          document.getElementById('cert-overlay').classList.add('show');
+        }, 700);
+      }
+    }
+
+    // ---------- СЕРТИФИКАТ И ДАТА ----------
+    function showDatePicker() {
+      document.getElementById('date-question-box').style.display = 'none';
+      document.getElementById('date-picker-box').style.display = 'block';
+    }
+
+    function applyCustomDate() {
+      const val = document.getElementById('custom-date-input').value;
+      if (val) {
+        const [y, m, d] = val.split('-');
+        document.getElementById('cert-date-display').textContent = `${d}.${m}.${y}`;
+      }
+      finalizeCertificate();
+    }
+
+    function finalizeCertificate() {
+      document.getElementById('date-question-box').style.display = 'none';
+      document.getElementById('date-picker-box').style.display = 'none';
+      document.getElementById('share-box').style.display = 'block';
+    }
+
+    async function shareCertificate() {
+      const certEl = document.getElementById('certificate-card');
+      try {
+        const canvas = await html2canvas(certEl, { scale: 2, backgroundColor: '#0b1e44' });
+        canvas.toBlob(async (blob) => {
+          const file = new File([blob], 'sertifikat-lerochka-2027.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: 'Сертификат на свидание',
+              text: 'Мой сертификат на свидание! ❤️'
+            });
+          } else {
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'sertifikat-lerochka-2027.png';
+            link.click();
+            window.open('https://t.me/waemix', '_blank');
+          }
+        });
+      } catch (err) {
+        window.open('https://t.me/waemix', '_blank');
+      }
+      startFinale();
+    }
+
+    // ---------- ФИНАЛ: САЛЮТ, МАРКЕР, БЕНГАЛЬСКИЙ ОГОНЁК, РОЛЕТ ----------
+    function startFinale() {
+      setTimeout(() => {
+        document.getElementById('cert-overlay').classList.remove('show');
+        bigEnvelope.style.display = 'none';
+        frogScene.classList.add('finale-center');
+        document.getElementById('frog-hat').classList.add('show');
+
+        // Салюты
+        const colors = ['#7ec8ff', '#f5d78e', '#ffffff', '#ff9ec4', '#5ca8ff'];
+        spawnFirework(window.innerWidth * 0.28, window.innerHeight * 0.22, colors);
+        setTimeout(() => spawnFirework(window.innerWidth * 0.72, window.innerHeight * 0.20, colors), 400);
+        setTimeout(() => spawnFirework(window.innerWidth * 0.50, window.innerHeight * 0.16, colors), 800);
+
+        document.getElementById('finale-text').classList.add('show');
+
+        // Жабка дописывает маркером «Лерочка»
+        setTimeout(() => {
+          document.getElementById('marker-name').classList.add('show');
+          spawnFirework(window.innerWidth * 0.50, window.innerHeight * 0.30, ['#ff9ec4', '#f5d78e', '#ffffff']);
+        }, 1800);
+
+        // Зажигает бенгальский огонёк
+        setTimeout(() => {
+          document.getElementById('frog-sparkler').classList.add('show');
+        }, 2800);
+
+        // Через 5 секунд закрывает сайт чёрным ролетом
+        setTimeout(() => {
+          document.getElementById('curtain').classList.add('closed');
+        }, 7800);
+      }, 600);
+    }
+  </script>
+</body>
+</html>
